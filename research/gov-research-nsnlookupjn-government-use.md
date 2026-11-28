@@ -799,6 +799,35 @@ are flagged for the monthly triage.
 
 **Watch log** (newest first; each entry covers the week before its date):
 
+- **2026-11-26 (weekly check 4, 19 to 26 Nov 2026; run on 28 Nov).** No violation by the project
+  or the author found. One upstream risk is **partly fixed**; the AI risk is **still open**:
+  - **New: organisations can switch off EasyPrint and problem reports.** Upstream merged #21020
+    (`fd739448`, refs #10260): the `AllowEasyPrint` = `0` and `AllowProblemReports` = `0` policies
+    (Windows registry/ADMX, macOS profile, Linux JSON) stop any model going to Printables and any
+    report going to SolidCraft's ticket server or GitHub. The managed-deployment guide now has a
+    "Keeping data inside the organization" table. This answers finding 4a and [CR 14] **for
+    managed installs only**: an unmanaged copy keeps both on by default.
+  - **AI presets: still open, and wider.** Upstream main `48cdd5f5` (0.51.2) still lists DeepSeek
+    and Qwen (Alibaba) in both preset lists, and has added a third router, **AI/ML API**
+    (`api.aimlapi.com`), beside OpenRouter and UnoRouter. The only policy control is all or
+    nothing (`AiFeatures` = `0`, `AgentControl` = `0`, `ConnectAiApps` = `0`). There is **no
+    allow-list of providers**, so an organisation cannot keep local or approved agents while
+    blocking China-headquartered ones. Finding 4 stands; the fix is a provider allow-list policy.
+  - **EU.** 25 Nov: trade restrictions on 15 more entities linked to Russia's military-industrial
+    complex (military end-user annex). Reports disagree on whether a new sectoral package was
+    adopted around the 26–27 Nov European Council; the "22nd package" name was used for the
+    12 Oct listings. **No change to Article 5n (CAD/CAM software) found.** Re-check next week
+    against the Official Journal.
+  - **UK.** SI 2026/1150 takes effect **1 Dec**. Public summaries describe Wassenaar 2025,
+    advanced computing and semiconductor-equipment changes; no new entry for general-purpose
+    CAD/CAM software found. Re-check the machine-tool and software entries once in force.
+  - **US.** BIS: interim final rule on remote access to advanced chips (effective 19 Nov,
+    comments to 19 Jan 2027). It controls data centres serving D:5 and Macau-headquartered
+    companies, not published software; relevant only if SolidCraft ever runs hosted GPU compute
+    (see the GPU research). BIS also added entities to the Entity List (25 Nov); screening, not
+    the code, covers that. State/OFAC notice of 23 Nov: Iran arms and Cuba designations (actions
+    of 4–5 Nov). DDTC: no new rule; ITAR omnibus comments close **30 Nov**, nothing on CAD files.
+
 - **2026-11-19 (weekly check 3, 12 to 19 Nov 2026).** No violation by the project or the author
   found. The two upstream risks from last week are **still open**:
   - **China-headquartered AI presets still ship.** Upstream main at `78d06f46` (0.45.0-rc.4)
@@ -984,8 +1013,8 @@ and the registrar's records.
 | **Windows code signing** | SignPath Foundation / SignPath.io, being set up (`docs/downloads.md`) | SignPath, Austria (background knowledge, unverified) | No: it signs public binaries | n/a |
 | **macOS notarization** | Apple Developer ID, being set up | Apple, US | No | n/a |
 | **Cloud open and save ("CollabCraft")** | `craft.quasarke.net`, through `craft-cloud` (`docs/web-runtime.md`) | **Operator and country not stated in the repo** | **Yes**: it stores user designs | Unknown |
-| **Agent chat presets** (updated 12 Nov 2026, upstream v0.40.1) | Local: Ollama, LM Studio, OpenClaw. Hosted: OpenAI, Mistral AI, Google Gemini, Mammouth AI, OpenCode Go, **DeepSeek**, **Qwen (Alibaba DashScope, international endpoint)**, Cheaper Inference, OpenRouter, Anthropic (`crates/ui-egui/src/agent_chat/agents.rs:310-329`) | US (OpenAI, Google, Anthropic, OpenRouter and others), France (Mistral, Mammouth; unverified), **China-headquartered (DeepSeek, Alibaba)**; local options stay on the computer | **Yes**: an agent endpoint receives the open design | Up to each provider |
-| **EasyPrint upload** (new upstream, `file.open_in_easyprint`) | Uploads the model to Printables' servers (`slicer.printables.com`) after a consent prompt; the link expires after 30 minutes (`crates/engine/src/easyprint.rs`, `ui.easyprint_consent`) | Printables (Prusa Research), Czech Republic (background knowledge) | **Yes**: the model geometry leaves the computer for a foreign server | Not applicable; it is the user's own upload |
+| **Agent chat presets** (updated 26 Nov 2026, upstream v0.51.2; routers OpenRouter, UnoRouter and AI/ML API added; admin policy `AiFeatures` = `0` turns all AI off, no per-provider allow-list) | Local: Ollama, LM Studio, OpenClaw. Hosted: OpenAI, Mistral AI, Google Gemini, Mammouth AI, OpenCode Go, **DeepSeek**, **Qwen (Alibaba DashScope, international endpoint)**, Cheaper Inference, OpenRouter, Anthropic (`crates/ui-egui/src/agent_chat/agents.rs:310-329`) | US (OpenAI, Google, Anthropic, OpenRouter and others), France (Mistral, Mammouth; unverified), **China-headquartered (DeepSeek, Alibaba)**; local options stay on the computer | **Yes**: an agent endpoint receives the open design | Up to each provider |
+| **EasyPrint upload** (new upstream, `file.open_in_easyprint`; organisations can block it with `AllowEasyPrint` = `0` since #21020) | Uploads the model to Printables' servers (`slicer.printables.com`) after a consent prompt; the link expires after 30 minutes (`crates/engine/src/easyprint.rs`, `ui.easyprint_consent`) | Printables (Prusa Research), Czech Republic (background knowledge) | **Yes**: the model geometry leaves the computer for a foreign server | Not applicable; it is the user's own upload |
 | **Community** | Discord invite in README | Discord, US | Yes, by accident (screenshots) | No |
 | **Crash reports and telemetry** | None sent: crash folders stay on the computer (`docs/crash-reports.md`); no analytics found in the source | — | Only through manual sharing [CR 14] | n/a |
 
@@ -1010,11 +1039,15 @@ and the registrar's records.
    contractors from using DeepSeek. Conservative fix: in government mode, refuse any endpoint not
    on the policy allow-list. Until that exists, label China-headquartered presets with a plain
    warning, or keep them out of the default list [Lawyer] for the wording. OpenRouter and similar
-   routers can forward to any provider, so they need the same care.
+   routers can forward to any provider, so they need the same care. *Update 26 Nov 2026:* upstream
+   0.51.2 added a third router (AI/ML API); its admin policy can only switch all AI off, with no
+   provider allow-list yet.
 4a. **Uploads to slicers and other services.** EasyPrint now uploads the model to Printables'
    servers in the Czech Republic after a consent prompt. The prompt says nothing about export
    control. In government mode, an export-controlled or marked design must never reach it; the
-   ITAR flag should block it like a quote upload [HS 13].
+   ITAR flag should block it like a quote upload [HS 13]. *Update 26 Nov 2026:* upstream #21020
+   adds an `AllowEasyPrint` = `0` policy (and `AllowProblemReports` = `0`) for managed installs;
+   government mode should set both by default.
 5. **CI sees everything committed.** A pre-commit and CI check that refuses files carrying CUI or
    export markings (`CUI`, distribution statements B–F, `ITAR`, `EAR-controlled`) in test data
    and fixtures would stop the worst accident before it reaches GitHub and the runners.
