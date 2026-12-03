@@ -799,6 +799,45 @@ are flagged for the monthly triage.
 
 **Watch log** (newest first; each entry covers the week before its date):
 
+- **2026-12-03 (weekly check 5, 26 Nov to 3 Dec 2026).** No violation by the project or the author
+  found. **One new upstream risk and one still open:**
+  - **New: the SolidCraft Workshop (`workshop.solidcraft.io`).** Upstream main `0020c745` (0.54.0)
+    lets "Open in SolidCraft" links download models, plugins and parts libraries from a hosted
+    Workshop (signed index, sha256 check, asks first; `docs/workshop-links.md`). That makes it a
+    **hosted marketplace run under the SolidCraft name**, the kind of feature the prevention rule
+    holds back until it has an operator, a hosting country, party-list screening of publishers,
+    region blocks and a takedown route for export-controlled designs. None of that is documented
+    in the repo, and there is **no organisation policy to switch Workshop links off**. A
+    controlled design published there would be a public export by its uploader, and the operator
+    would be distributing it [Lawyer]. Defence users: don't open Workshop links on a controlled
+    machine until a policy exists.
+  - **AI presets: still open, and wider again.** DeepSeek and Qwen (Alibaba) remain in both lists.
+    Two more hosted presets arrived, **LLMTR** (`llmtr.com`) and **Morse**
+    (`inference.trymorse.ai`); their operators and countries are unverified. The new Rapid-MLX
+    preset is local (Apple Silicon) and is fine. There is still no provider allow-list policy.
+  - **Positive: organisations can now run their own update feed** (`UpdateFeedUrl`, 0.54) and
+    push a settings profile (`SettingsProfile`). This helps isolated (G3) installs that must not
+    reach GitHub.
+  - **EU.** **No new Russia package was agreed at the 26–27 Nov European Council.** The 22nd
+    package is still a Commission proposal (banks, crypto, more vessels, an entry ban for former
+    Russian soldiers). On 25 Nov the Council put 15 more Russian entities under the dual-use
+    export restrictions (Decision 2026/2622, Regulation 2026/2632). No change to Article 5n
+    (CAD/CAM software). 3 Dec: visa measures for Russians, not sanctions.
+  - **UK.** SI 2026/1150 is **in force since 1 Dec**. Per public summaries it changes EUV
+    lithography software (3D002 to 3B501.n–r), data-centre chips, encoders, ceramics, lasers and
+    ML7, ML10 and ML19, and revokes GEA001. **No change to machine-tool (2B) or CAD/CAM entries
+    found** in summaries; the legislation text itself was not read. 2 Dec: 17 Russia
+    designations, including **CNC Plus LLC** (Yekaterinburg) and **Maunder Maschinen** (Moscow),
+    whose names point to CNC machinery, plus a GRU procurement officer and Russian IT and space
+    firms. These are exactly the kind of buyers the party-list screening in section 9 must catch
+    before any hosted service, marketplace or paid support starts.
+  - **US.** ITAR omnibus comments **closed 30 Nov**; no extension found, and nothing in it touches
+    CAD files. BIS: 7 Entity List additions (Malaysia, Singapore, Thailand; advanced computing,
+    23 Nov), a charging letter against Everspin (EAR99 parts to Russia and China). OFAC: Iran
+    shadow-banking designations (23 Nov); the 3 Dec notice (2026-24511) was not read. DOJ:
+    an ECRA guilty plea for electronics to Russia via Hong Kong. China MOFCOM extended a
+    suspension to 27 Jan 2027.
+
 - **2026-11-26 (weekly check 4, 19 to 26 Nov 2026; run on 28 Nov).** No violation by the project
   or the author found. One upstream risk is **partly fixed**; the AI risk is **still open**:
   - **New: organisations can switch off EasyPrint and problem reports.** Upstream merged #21020
@@ -1013,7 +1052,8 @@ and the registrar's records.
 | **Windows code signing** | SignPath Foundation / SignPath.io, being set up (`docs/downloads.md`) | SignPath, Austria (background knowledge, unverified) | No: it signs public binaries | n/a |
 | **macOS notarization** | Apple Developer ID, being set up | Apple, US | No | n/a |
 | **Cloud open and save ("CollabCraft")** | `craft.quasarke.net`, through `craft-cloud` (`docs/web-runtime.md`) | **Operator and country not stated in the repo** | **Yes**: it stores user designs | Unknown |
-| **Agent chat presets** (updated 26 Nov 2026, upstream v0.51.2; routers OpenRouter, UnoRouter and AI/ML API added; admin policy `AiFeatures` = `0` turns all AI off, no per-provider allow-list) | Local: Ollama, LM Studio, OpenClaw. Hosted: OpenAI, Mistral AI, Google Gemini, Mammouth AI, OpenCode Go, **DeepSeek**, **Qwen (Alibaba DashScope, international endpoint)**, Cheaper Inference, OpenRouter, Anthropic (`crates/ui-egui/src/agent_chat/agents.rs:310-329`) | US (OpenAI, Google, Anthropic, OpenRouter and others), France (Mistral, Mammouth; unverified), **China-headquartered (DeepSeek, Alibaba)**; local options stay on the computer | **Yes**: an agent endpoint receives the open design | Up to each provider |
+| **Agent chat presets** (updated 3 Dec 2026, upstream v0.54.0; routers OpenRouter, UnoRouter and AI/ML API, plus LLMTR and Morse (operators unverified) and local Rapid-MLX added; admin policy `AiFeatures` = `0` turns all AI off, no per-provider allow-list) | Local: Ollama, LM Studio, OpenClaw. Hosted: OpenAI, Mistral AI, Google Gemini, Mammouth AI, OpenCode Go, **DeepSeek**, **Qwen (Alibaba DashScope, international endpoint)**, Cheaper Inference, OpenRouter, Anthropic (`crates/ui-egui/src/agent_chat/agents.rs:310-329`) | US (OpenAI, Google, Anthropic, OpenRouter and others), France (Mistral, Mammouth; unverified), **China-headquartered (DeepSeek, Alibaba)**; local options stay on the computer | **Yes**: an agent endpoint receives the open design | Up to each provider |
+| **Workshop downloads** (new upstream 0.54, `solidcraft://workshop/...` links) | Downloads models, plugins and parts libraries named in a signed index from `workshop.solidcraft.io` (parts libraries may come from GitHub releases); asks before anything downloads (`docs/workshop-links.md`, `crates/ui-egui/src/workshop/`) | Operator and hosting country undocumented | **Inbound** to the user; but the Workshop itself publishes designs to everyone | Undocumented: no publisher screening, region blocks or export-control takedown found; no organisation policy to turn links off |
 | **EasyPrint upload** (new upstream, `file.open_in_easyprint`; organisations can block it with `AllowEasyPrint` = `0` since #21020) | Uploads the model to Printables' servers (`slicer.printables.com`) after a consent prompt; the link expires after 30 minutes (`crates/engine/src/easyprint.rs`, `ui.easyprint_consent`) | Printables (Prusa Research), Czech Republic (background knowledge) | **Yes**: the model geometry leaves the computer for a foreign server | Not applicable; it is the user's own upload |
 | **Community** | Discord invite in README | Discord, US | Yes, by accident (screenshots) | No |
 | **Crash reports and telemetry** | None sent: crash folders stay on the computer (`docs/crash-reports.md`); no analytics found in the source | — | Only through manual sharing [CR 14] | n/a |
