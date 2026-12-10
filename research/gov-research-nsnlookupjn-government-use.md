@@ -799,6 +799,35 @@ are flagged for the monthly triage.
 
 **Watch log** (newest first; each entry covers the week before its date):
 
+- **2026-12-10 (weekly check 6, 3 to 10 Dec 2026).** No violation by the project or the author
+  found. **Both upstream risks from last week are still open:**
+  - **Workshop: still no organisation switch and no published operator or screening.** Upstream
+    main `c596e692` (0.60.2) has no `Workshop` policy in the managed-deployment guide. The only
+    change: the **Mac App Store build** leaves out Workshop and URL plugin installs (#26362), for
+    store rules rather than export control. Workshop text is now translated (Basque), so the
+    feature is settling in. Advice for defence users is unchanged: don't open Workshop links on a
+    machine holding controlled designs.
+  - **AI presets: one more hosted preset.** **Atlas Cloud** (`api.atlascloud.ai`) joined
+    (#28443); public company profiles place it in New York (unverified). DeepSeek and Qwen remain
+    in both lists; LLMTR and Morse operators are still unverified. Hosted presets now number
+    about a dozen, and there is still no provider allow-list policy.
+  - **EU.** The **22nd package is still not adopted.** Coreper discussed it on 9 Dec without
+    agreement; agreement is hoped for on 11 Dec and adoption by foreign ministers on 14 Dec.
+    Reported contents: more than 60 banks, crypto and payment firms, 70+ ships, oil products via
+    third countries, visa bans for Russian combatants, sports measures. **No software, CAD/CAM,
+    machine-tool or Article 5n change reported.** Re-check next week against the Official
+    Journal.
+  - **UK.** 2 Dec Russia designations (already logged last week). Nothing else on software.
+  - **US.** BIS: final determination against RETN US LLC (network and cloud services, ends
+    1 Jan 2027); S7 Airlines denial order renewed; FAQs on the remote-access chip rule (authorise
+    by 17 Feb 2027). OFAC: one Iran designation (2 Dec). State, DHS and USTR China business
+    advisory (30 Nov). DDTC: no new rule found.
+  - **Allies and others.** Canada listed 41 entities and one person in Russia's defence and
+    missile supply chains (30 Nov). **China** controls exports of legged robots, robot joints
+    **and their software and technology** from 29 Dec 2026. That matters only if SolidCraft
+    ever ships robot designs or code that originate in China; the Edge cell-automation research
+    should note it. UN: Al-Shabaab regime renewed.
+
 - **2026-12-03 (weekly check 5, 26 Nov to 3 Dec 2026).** No violation by the project or the author
   found. **One new upstream risk and one still open:**
   - **New: the SolidCraft Workshop (`workshop.solidcraft.io`).** Upstream main `0020c745` (0.54.0)
@@ -1052,8 +1081,8 @@ and the registrar's records.
 | **Windows code signing** | SignPath Foundation / SignPath.io, being set up (`docs/downloads.md`) | SignPath, Austria (background knowledge, unverified) | No: it signs public binaries | n/a |
 | **macOS notarization** | Apple Developer ID, being set up | Apple, US | No | n/a |
 | **Cloud open and save ("CollabCraft")** | `craft.quasarke.net`, through `craft-cloud` (`docs/web-runtime.md`) | **Operator and country not stated in the repo** | **Yes**: it stores user designs | Unknown |
-| **Agent chat presets** (updated 3 Dec 2026, upstream v0.54.0; routers OpenRouter, UnoRouter and AI/ML API, plus LLMTR and Morse (operators unverified) and local Rapid-MLX added; admin policy `AiFeatures` = `0` turns all AI off, no per-provider allow-list) | Local: Ollama, LM Studio, OpenClaw. Hosted: OpenAI, Mistral AI, Google Gemini, Mammouth AI, OpenCode Go, **DeepSeek**, **Qwen (Alibaba DashScope, international endpoint)**, Cheaper Inference, OpenRouter, Anthropic (`crates/ui-egui/src/agent_chat/agents.rs:310-329`) | US (OpenAI, Google, Anthropic, OpenRouter and others), France (Mistral, Mammouth; unverified), **China-headquartered (DeepSeek, Alibaba)**; local options stay on the computer | **Yes**: an agent endpoint receives the open design | Up to each provider |
-| **Workshop downloads** (new upstream 0.54, `solidcraft://workshop/...` links) | Downloads models, plugins and parts libraries named in a signed index from `workshop.solidcraft.io` (parts libraries may come from GitHub releases); asks before anything downloads (`docs/workshop-links.md`, `crates/ui-egui/src/workshop/`) | Operator and hosting country undocumented | **Inbound** to the user; but the Workshop itself publishes designs to everyone | Undocumented: no publisher screening, region blocks or export-control takedown found; no organisation policy to turn links off |
+| **Agent chat presets** (updated 10 Dec 2026, upstream v0.60.2; routers OpenRouter, UnoRouter and AI/ML API, plus LLMTR and Morse (operators unverified), Atlas Cloud (New York, unverified) and local Rapid-MLX added; admin policy `AiFeatures` = `0` turns all AI off, no per-provider allow-list) | Local: Ollama, LM Studio, OpenClaw. Hosted: OpenAI, Mistral AI, Google Gemini, Mammouth AI, OpenCode Go, **DeepSeek**, **Qwen (Alibaba DashScope, international endpoint)**, Cheaper Inference, OpenRouter, Anthropic (`crates/ui-egui/src/agent_chat/agents.rs:310-329`) | US (OpenAI, Google, Anthropic, OpenRouter and others), France (Mistral, Mammouth; unverified), **China-headquartered (DeepSeek, Alibaba)**; local options stay on the computer | **Yes**: an agent endpoint receives the open design | Up to each provider |
+| **Workshop downloads** (new upstream 0.54, `solidcraft://workshop/...` links; still no organisation policy at 0.60.2; left out of the Mac App Store build) | Downloads models, plugins and parts libraries named in a signed index from `workshop.solidcraft.io` (parts libraries may come from GitHub releases); asks before anything downloads (`docs/workshop-links.md`, `crates/ui-egui/src/workshop/`) | Operator and hosting country undocumented | **Inbound** to the user; but the Workshop itself publishes designs to everyone | Undocumented: no publisher screening, region blocks or export-control takedown found; no organisation policy to turn links off |
 | **EasyPrint upload** (new upstream, `file.open_in_easyprint`; organisations can block it with `AllowEasyPrint` = `0` since #21020) | Uploads the model to Printables' servers (`slicer.printables.com`) after a consent prompt; the link expires after 30 minutes (`crates/engine/src/easyprint.rs`, `ui.easyprint_consent`) | Printables (Prusa Research), Czech Republic (background knowledge) | **Yes**: the model geometry leaves the computer for a foreign server | Not applicable; it is the user's own upload |
 | **Community** | Discord invite in README | Discord, US | Yes, by accident (screenshots) | No |
 | **Crash reports and telemetry** | None sent: crash folders stay on the computer (`docs/crash-reports.md`); no analytics found in the source | — | Only through manual sharing [CR 14] | n/a |
